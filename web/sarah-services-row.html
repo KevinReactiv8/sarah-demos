@@ -1,0 +1,102 @@
+<style>
+  :root{
+    --navy:#1a1a2e; --navy-light:#232344; --navy-dark:#12121f;
+    --cyan:#00d4ff; --amber:#ff6b35; --slate:#94a3b8; --white:#f1f5f9;
+    --disp:"Space Grotesk","Segoe UI",ui-sans-serif,system-ui,sans-serif;
+    --body:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--body);color:var(--white);
+    background:
+      radial-gradient(1000px 560px at 82% -12%, rgba(0,212,255,.09), transparent 60%),
+      radial-gradient(760px 520px at -5% 112%, rgba(255,107,53,.07), transparent 55%),
+      var(--navy-dark);
+    -webkit-font-smoothing:antialiased;min-height:100vh}
+
+  .section{max-width:1120px;margin:0 auto;padding:76px 24px 88px}
+  .eyebrow{display:block;text-align:center;font-family:var(--disp);font-size:12px;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+  h2{font-family:var(--disp);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.08;
+    text-align:center;margin:0 auto;max-width:16ch;letter-spacing:-.5px;text-wrap:balance}
+  .lede{text-align:center;color:var(--slate);max-width:56ch;margin:16px auto 0;font-size:15.5px;line-height:1.6}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:52px}
+  @media (max-width:880px){.grid{grid-template-columns:1fr;gap:20px}}
+
+  .card{position:relative;display:flex;flex-direction:column;gap:15px;text-decoration:none;color:inherit;
+    background:var(--navy);border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:26px;
+    transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-6px);border-color:rgba(0,212,255,.55);
+    box-shadow:0 26px 60px -26px rgba(0,0,0,.7),0 0 46px -26px rgba(0,212,255,.5)}
+  .card:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+  /* Sarah = the featured/new card */
+  .card.feature{border-color:rgba(255,107,53,.34);
+    background:linear-gradient(168deg,#22203a,#17161f)}
+  .card.feature:hover{border-color:rgba(255,107,53,.6);
+    box-shadow:0 26px 60px -26px rgba(0,0,0,.7),0 0 48px -24px rgba(255,107,53,.5)}
+
+  .top{display:flex;align-items:center;justify-content:space-between}
+  .emoji{font-size:38px;line-height:1}
+  .flag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;
+    padding:5px 11px;border-radius:999px;font-family:var(--disp);letter-spacing:.04em}
+  .flag.live{color:var(--cyan);background:rgba(0,212,255,.10);border:1px solid rgba(0,212,255,.30)}
+  .flag.new{color:var(--amber);background:rgba(255,107,53,.12);border:1px solid rgba(255,107,53,.34)}
+  .flag .ping{position:relative;display:flex;width:8px;height:8px}
+  .flag .ping i{position:absolute;inset:0;border-radius:50%;background:currentColor;opacity:.75;animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
+  .flag .ping b{position:relative;width:8px;height:8px;border-radius:50%;background:currentColor}
+  @keyframes ping{75%,100%{transform:scale(2.2);opacity:0}}
+
+  h3{font-family:var(--disp);font-weight:600;font-size:19px;letter-spacing:-.2px;margin:2px 0 0}
+  .desc{color:var(--slate);font-size:14px;line-height:1.6;flex:1;margin:0}
+  .desc b{color:#dfe7ef;font-weight:600}
+  .go{display:inline-flex;align-items:center;gap:7px;color:var(--cyan);font-weight:600;font-size:14px}
+  .feature .go{color:var(--amber)}
+  .go .arw{transition:transform .2s}
+  .card:hover .go .arw{transform:translateX(4px)}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<section class="section">
+  <span class="eyebrow">Print-Pilot · Growth on autopilot</span>
+  <h2>More orders, from every side of your customer base</h2>
+  <p class="lede">Bring back the customers you've lost, stay in front of the ones you have, and keep finding new ones — three done-for-you engines built for print &amp; embroidery shops.</p>
+
+  <div class="grid">
+
+    <!-- SARAH (featured / new) -->
+    <a class="card feature" href="https://claude.ai/code/artifact/7c2d1550-bbda-4737-bacf-9e89b1d3be44" target="_blank" rel="noopener">
+      <div class="top">
+        <span class="emoji">💬</span>
+        <span class="flag new"><span class="ping"><i></i><b></b></span>New</span>
+      </div>
+      <h3>Sarah — AI Re-Engagement</h3>
+      <p class="desc">Sarah texts your <b>past customers</b> with a win-back offer you set, chats like a real person, answers their questions, and hands you the hot leads. <b>You only pay for results.</b></p>
+      <span class="go">See a real Sarah conversation <span class="arw">→</span></span>
+    </a>
+
+    <!-- CONTENT AUTOPILOT (live) -->
+    <a class="card" href="https://printpilot-content-autopilot.netlify.app/" target="_blank" rel="noopener">
+      <div class="top">
+        <span class="emoji">✍️</span>
+        <span class="flag live"><span class="ping"><i></i><b></b></span>Live now</span>
+      </div>
+      <h3>Content Autopilot</h3>
+      <p class="desc">Done-for-you social and blog content <b>every week</b>, written specifically for print, embroidery &amp; workwear shops. You pick topics, we write, you approve. Plans from £49/mo.</p>
+      <span class="go">Click here to get started <span class="arw">→</span></span>
+    </a>
+
+    <!-- LEAD PILOT (live) -->
+    <a class="card" href="https://aleadpilot.netlify.app/" target="_blank" rel="noopener">
+      <div class="top">
+        <span class="emoji">🎯</span>
+        <span class="flag live"><span class="ping"><i></i><b></b></span>Live now</span>
+      </div>
+      <h3>Lead Generation</h3>
+      <p class="desc"><b>Lead Pilot</b> is your always-on prospector — it finds print &amp; workwear buyers who fit your ideal customer, works them through outreach, and surfaces the warm ones so your pipeline never runs dry.</p>
+      <span class="go">Click here to get started <span class="arw">→</span></span>
+    </a>
+
+  </div>
+</section>

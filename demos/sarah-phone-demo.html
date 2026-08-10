@@ -1,0 +1,125 @@
+<style>
+  :root{
+    --navy:#1a1a2e; --navy-dark:#12121f; --cyan:#00d4ff; --amber:#ff6b35;
+    --slate:#94a3b8; --white:#f1f5f9;
+    --disp:"Space Grotesk","Segoe UI",ui-sans-serif,system-ui,sans-serif;
+    --body:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;
+    --sarah:#e9edf3; --sarah-ink:#111a24;          /* incoming (Sarah) */
+    --cust:#2b8aff; --cust-ink:#fff;               /* outgoing (customer) */
+    --kevin:#1c7a58; --kevin-ink:#fff;             /* human takeover */
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--body);min-height:100vh;color:var(--white);
+    background:
+      radial-gradient(900px 520px at 82% -10%, rgba(0,212,255,.10), transparent 60%),
+      radial-gradient(720px 500px at -6% 112%, rgba(255,107,53,.08), transparent 55%),
+      var(--navy-dark);
+    display:grid;place-items:center;padding:34px 16px;-webkit-font-smoothing:antialiased}
+
+  .stage{display:flex;flex-direction:column;align-items:center;gap:18px}
+  .cap{font-family:var(--disp);font-weight:600;letter-spacing:.02em;font-size:14px;color:var(--slate);text-align:center}
+  .cap b{color:var(--white)} .cap .live{color:var(--cyan)}
+
+  /* phone */
+  .phone{width:330px;height:680px;border-radius:46px;padding:13px;position:relative;
+    background:linear-gradient(160deg,#2a2a34,#0e0e14);
+    box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 2px #000 inset,0 0 60px -30px rgba(0,212,255,.5);}
+  .screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#0b0f14;display:flex;flex-direction:column}
+  .island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:26px;background:#000;border-radius:16px;z-index:5}
+
+  .status{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 4px;font-size:12px;font-weight:600;color:#e9eef4;z-index:4}
+  .status .r{display:flex;gap:6px;align-items:center;font-family:var(--disp)}
+
+  .apphdr{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 12px 12px;border-bottom:1px solid rgba(255,255,255,.07);background:#0f141b}
+  .apphdr .av{width:46px;height:46px;border-radius:50%;background:linear-gradient(150deg,var(--cyan),#0a90b3);display:grid;place-items:center;font-family:var(--disp);font-weight:700;color:#04141c;font-size:18px}
+  .apphdr .nm{font-family:var(--disp);font-weight:600;font-size:14px}
+  .apphdr .sub{font-size:10.5px;color:var(--slate)}
+
+  .thread{flex:1;overflow:hidden;padding:14px 13px 16px;display:flex;flex-direction:column;gap:8px;background:#0b0f14;position:relative}
+  .msg{max-width:80%;padding:9px 12px;border-radius:17px;font-size:13px;line-height:1.4;
+    box-shadow:0 1px 1px rgba(0,0,0,.25);opacity:0;transform:translateY(8px) scale(.96);
+    animation:pop .34s cubic-bezier(.2,1.2,.3,1) forwards;white-space:pre-wrap;word-wrap:break-word}
+  @keyframes pop{to{opacity:1;transform:none}}
+  .in{align-self:flex-start;background:var(--sarah);color:var(--sarah-ink);border-bottom-left-radius:5px}
+  .out{align-self:flex-end;background:var(--cust);color:var(--cust-ink);border-bottom-right-radius:5px}
+  .kevin{align-self:flex-start;background:var(--kevin);color:var(--kevin-ink);border-bottom-left-radius:5px}
+  .msg code{background:rgba(0,0,0,.14);padding:0 5px;border-radius:5px;font-weight:700;font-family:ui-monospace,monospace;font-size:12px}
+  .out code{background:rgba(255,255,255,.2)}
+  .sysnote{align-self:center;font-size:10.5px;color:var(--slate);background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);padding:4px 11px;border-radius:999px;opacity:0;animation:pop .34s forwards}
+  .sysnote b{color:var(--kevin);font-weight:700}
+
+  /* typing indicator */
+  .typing{align-self:flex-start;background:var(--sarah);padding:11px 14px;border-radius:17px;border-bottom-left-radius:5px;display:flex;gap:4px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#9aa6b2;animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+  .brandbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:7px;
+    padding:9px;font-size:10px;color:var(--slate);background:linear-gradient(transparent,#0b0f14 40%)}
+  .brandbar b{font-family:var(--disp);color:#dfe7ef;font-weight:600}
+
+  .foot{font-size:11.5px;color:var(--slate);text-align:center}
+  .foot .amber{color:var(--amber);font-weight:600}
+  @media (prefers-reduced-motion:reduce){.msg,.sysnote{animation:none;opacity:1;transform:none}.typing{display:none!important}}
+</style>
+
+<div class="stage">
+  <div class="cap"><span class="live">●</span> <b>Sarah</b> waking up a past customer &nbsp;·&nbsp; live handover to Kevin</div>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span class="r">5G&nbsp;&nbsp;▮▮▮▯&nbsp;&nbsp;100%</span></div>
+      <div class="apphdr">
+        <div class="av">S</div>
+        <div class="nm">Workwear Direct</div>
+        <div class="sub">Text message · +44 7449 918315</div>
+      </div>
+      <div class="thread" id="thread"></div>
+      <div class="brandbar">✦ Powered by <b>Sarah</b> · Print-Pilot AI</div>
+    </div>
+  </div>
+
+  <div class="foot">A real re-engagement conversation — Sarah answers, then hands the hot lead to <span class="amber">you</span>.</div>
+</div>
+
+<script>
+(function(){
+  var thread=document.getElementById('thread');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var script=[
+    {who:'in',  t:2400, html:"Hi Danny, it's Sarah at Workwear Direct 👋 It's been a while — welcome back with <b>20% off</b> your next order (up to £1,000), free UK delivery & no artwork fees. Code <code>SARAH20</code>. Fancy some fresh kit?"},
+    {who:'out', t:1500, html:"Oh hi! Yeah we need new hi-vis and hoodies for the lads. How quick can you do them?"},
+    {who:'in',  t:2200, html:"Great to hear from you! 🙌 <b>5–7 working days</b> once artwork's approved, and stock items ship next day. Embroidered or printed?"},
+    {who:'out', t:1400, html:"Embroidered, logo left chest. Do you do a minimum order?"},
+    {who:'in',  t:2200, html:"No minimums — order 1 or 100. With <code>SARAH20</code> that's 20% off + free UK delivery. Want me to line up a quick quote?"},
+    {who:'out', t:1500, html:"Go on then — 10 hi-vis bombers + 12 hoodies. What's that gonna cost?"},
+    {who:'in',  t:2400, html:"Perfect — I'll get <b>Kevin</b> to sort you an exact quote and message you personally 😊"},
+    {who:'note',t:1200, html:"<b>Kevin</b> from Workwear Direct joined the chat"},
+    {who:'kevin',t:2200,html:"Hi Danny, Kevin here 👍 I'll get that quote over within the hour — with the 20% and free delivery it'll be sharp. Same navy as last time?"}
+  ];
+
+  function bubble(cls,html){var d=document.createElement('div');d.className=(cls==='note'?'sysnote':'msg '+cls);d.innerHTML=html;thread.appendChild(d);scroll();}
+  function typing(){var d=document.createElement('div');d.className='typing';d.id='typing';d.innerHTML='<i></i><i></i><i></i>';thread.appendChild(d);scroll();}
+  function clearTyping(){var t=document.getElementById('typing');if(t)t.remove();}
+  function scroll(){thread.scrollTop=thread.scrollHeight;}
+
+  function run(){
+    thread.innerHTML='';
+    if(reduce){script.forEach(function(s){bubble(s.who,s.html);});return;}
+    var i=0;
+    (function step(){
+      if(i>=script.length){setTimeout(run,4200);return;}
+      var s=script[i++];
+      if(s.who==='in'||s.who==='kevin'){          // Sarah/Kevin "think" then send
+        typing();
+        setTimeout(function(){clearTyping();bubble(s.who,s.html);setTimeout(step,700);},s.t);
+      }else{                                        // customer reply / note
+        setTimeout(function(){bubble(s.who,s.html);setTimeout(step,600);},s.t);
+      }
+    })();
+  }
+  run();
+})();
+</script>

@@ -1,0 +1,353 @@
+<style>
+  :root{
+    --bg:#e7ecf3; --panel:#ffffff; --panel-2:#f4f7fb; --raise:#ffffff;
+    --ink:#17202c; --muted:#66717f; --faint:#9aa4b2; --line:#e3e8ef;
+    --navy:#2D4156; --navy-ink:#ffffff;               /* Sarah / brand */
+    --in:#eef1f6; --in-ink:#1b2430;                    /* customer */
+    --human:#1c7a58; --human-ink:#ffffff;              /* Kevin (human) */
+    --ai:#6a5cff; --ai-soft:#efeaff;                   /* AI accent */
+    --amber:#b4780f; --amber-soft:#fbf1dc;
+    --good:#1f9d6b; --unread:#e5484d;
+    --shadow:0 1px 2px rgba(20,30,45,.06),0 8px 26px rgba(20,30,45,.08);
+    --r:16px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0c1119; --panel:#141b25; --panel-2:#1a2230; --raise:#1d2634;
+      --ink:#e7edf6; --muted:#8a95a4; --faint:#5f6b7a; --line:#25303d;
+      --navy:#37506b; --navy-ink:#f2f6fb;
+      --in:#212b38; --in-ink:#dde5ef;
+      --human:#2aa37b; --human-ink:#04120c;
+      --ai:#8f82ff; --ai-soft:#241f42;
+      --amber:#d79a35; --amber-soft:#2a2213;
+      --good:#33b183; --unread:#ff6369;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#e7ecf3; --panel:#ffffff; --panel-2:#f4f7fb; --raise:#ffffff;
+    --ink:#17202c; --muted:#66717f; --faint:#9aa4b2; --line:#e3e8ef;
+    --navy:#2D4156; --navy-ink:#ffffff; --in:#eef1f6; --in-ink:#1b2430;
+    --human:#1c7a58; --human-ink:#ffffff; --ai:#6a5cff; --ai-soft:#efeaff;
+    --amber:#b4780f; --amber-soft:#fbf1dc; --good:#1f9d6b; --unread:#e5484d;
+    --shadow:0 1px 2px rgba(20,30,45,.06),0 8px 26px rgba(20,30,45,.08);
+  }
+  :root[data-theme="dark"]{
+    --bg:#0c1119; --panel:#141b25; --panel-2:#1a2230; --raise:#1d2634;
+    --ink:#e7edf6; --muted:#8a95a4; --faint:#5f6b7a; --line:#25303d;
+    --navy:#37506b; --navy-ink:#f2f6fb; --in:#212b38; --in-ink:#dde5ef;
+    --human:#2aa37b; --human-ink:#04120c; --ai:#8f82ff; --ai-soft:#241f42;
+    --amber:#d79a35; --amber-soft:#2a2213; --good:#33b183; --unread:#ff6369;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.45);
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.45;font-size:15px}
+  .wrap{max-width:1240px;margin:0 auto;padding:18px}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;gap:14px;background:var(--panel);
+    border:1px solid var(--line);border-radius:14px;padding:11px 16px;box-shadow:var(--shadow)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.2px}
+  .brand .mark{width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:14px}
+  .brand small{display:block;font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.3px;text-transform:uppercase}
+  .topbar nav{display:flex;gap:4px;margin-left:8px}
+  .topbar nav a{font-size:13px;color:var(--muted);text-decoration:none;padding:6px 11px;border-radius:8px;font-weight:600}
+  .topbar nav a.on{color:var(--ink);background:var(--panel-2)}
+  .spring{flex:1}
+  .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+  .ava{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff}
+
+  /* app grid */
+  .app{margin-top:14px;display:grid;grid-template-columns:270px 1fr 306px;gap:14px;height:min(78vh,760px)}
+  .col{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+    display:flex;flex-direction:column;min-height:0;overflow:hidden}
+
+  /* conversations list */
+  .lhead{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+  .lhead h2{margin:0 0 10px;font-size:15px;letter-spacing:-.2px}
+  .search{display:flex;align-items:center;gap:8px;background:var(--panel-2);border:1px solid var(--line);
+    border-radius:9px;padding:7px 10px;color:var(--faint);font-size:13px}
+  .list{overflow:auto;padding:6px}
+  .conv{display:grid;grid-template-columns:40px 1fr auto;gap:10px;padding:10px;border-radius:11px;cursor:default;align-items:start}
+  .conv+.conv{margin-top:2px}
+  .conv.sel{background:var(--panel-2);outline:1px solid var(--line)}
+  .conv .nm{font-weight:700;font-size:13.5px;letter-spacing:-.1px}
+  .conv .snip{color:var(--muted);font-size:12.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px}
+  .conv .t{color:var(--faint);font-size:11px;font-variant-numeric:tabular-nums;text-align:right}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--unread);margin:6px 0 0 auto}
+  .aitag{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--ai);
+    background:var(--ai-soft);padding:1px 6px;border-radius:6px;margin-top:5px}
+
+  /* thread */
+  .thead{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .thead .nm{font-weight:800;letter-spacing:-.2px}
+  .thead .sub{color:var(--muted);font-size:12.5px;margin-top:1px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;
+    background:var(--ai-soft);color:var(--ai)}
+  .pill .live{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,var(--ai) 22%,transparent)}
+  .chanrow{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+  .chip{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel-2);color:var(--muted);border:1px solid var(--line)}
+  .chip.tag{color:var(--navy);background:color-mix(in srgb,var(--navy) 9%,transparent);border-color:transparent}
+
+  .thread{flex:1;overflow:auto;padding:20px 20px 10px;display:flex;flex-direction:column;gap:12px;background:
+    linear-gradient(var(--panel-2),var(--panel-2))}
+  .day{align-self:center;font-size:11px;font-weight:700;color:var(--muted);background:var(--panel);border:1px solid var(--line);
+    padding:3px 11px;border-radius:999px}
+  .row{display:flex;flex-direction:column;max-width:80%}
+  .row.out{align-self:flex-end;align-items:flex-end}
+  .row.in{align-self:flex-start;align-items:flex-start}
+  .lbl{font-size:11px;font-weight:700;color:var(--muted);margin:0 4px 3px;display:flex;align-items:center;gap:5px}
+  .lbl .spark{color:var(--ai)}
+  .bub{padding:10px 13px;border-radius:16px;font-size:14px;box-shadow:var(--shadow);white-space:pre-wrap;word-wrap:break-word}
+  .in  .bub{background:var(--in);color:var(--in-ink);border-bottom-left-radius:5px}
+  .out .bub{background:var(--navy);color:var(--navy-ink);border-bottom-right-radius:5px}
+  .out.human .bub{background:var(--human);color:var(--human-ink)}
+  .meta{font-size:10.5px;color:var(--faint);margin:4px 6px 0;font-variant-numeric:tabular-nums}
+  code.disc{background:rgba(255,255,255,.16);padding:0 5px;border-radius:5px;font-weight:700;font-family:ui-monospace,monospace;font-size:12.5px}
+
+  /* system / handover event */
+  .sys{align-self:center;max-width:92%;display:flex;flex-direction:column;gap:6px;align-items:center;margin:2px 0}
+  .handover{display:flex;align-items:center;gap:10px;background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 34%,transparent);
+    color:var(--amber);border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:600;text-align:left}
+  .handover .ic{width:24px;height:24px;border-radius:7px;background:var(--amber);color:#fff;display:grid;place-items:center;flex:none;font-size:13px}
+  .handover b{color:var(--ink)}
+  .sysline{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .sysline .g{color:var(--good);font-weight:800}
+
+  /* composer (disabled look) */
+  .composer{border-top:1px solid var(--line);padding:11px 14px;display:flex;align-items:center;gap:10px;background:var(--panel)}
+  .composer .box{flex:1;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--faint);font-size:13px}
+  .send{width:38px;height:38px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
+
+  /* context panel */
+  .rp{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+  .card{background:var(--panel-2);border:1px solid var(--line);border-radius:13px;padding:14px}
+  .card h3{margin:0 0 10px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+  .cprofile{display:flex;align-items:center;gap:11px}
+  .cprofile .nm{font-weight:800;letter-spacing:-.2px}
+  .cprofile .co{color:var(--muted);font-size:12.5px}
+  .kv{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:4px 0}
+  .kv span{color:var(--muted)} .kv b{font-weight:700;font-variant-numeric:tabular-nums}
+  .aihdr{display:flex;align-items:center;justify-content:space-between}
+  .switch{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px}
+  .switch b{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;color:var(--muted)}
+  .switch b.on{background:var(--ai);color:#fff}
+  .rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .rules li{display:flex;gap:9px;font-size:12.5px;align-items:flex-start}
+  .rules .ok{color:var(--good);font-weight:900;flex:none}
+  .rules em{font-style:normal;color:var(--muted)}
+  .log{list-style:none;margin:0;padding:0;position:relative}
+  .log li{position:relative;padding:0 0 13px 18px;font-size:12px;color:var(--muted)}
+  .log li:before{content:"";position:absolute;left:4px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--ai)}
+  .log li:after{content:"";position:absolute;left:7px;top:11px;bottom:0;width:1px;background:var(--line)}
+  .log li:last-child{padding-bottom:0}.log li:last-child:after{display:none}
+  .log b{color:var(--ink);font-weight:700} .log time{font-variant-numeric:tabular-nums}
+
+  /* toast */
+  .toast{position:fixed;top:20px;right:22px;z-index:20;max-width:330px;background:var(--raise);border:1px solid var(--line);
+    border-left:4px solid var(--ai);border-radius:12px;box-shadow:var(--shadow);padding:12px 14px;display:flex;gap:11px}
+  .toast .ic{width:30px;height:30px;border-radius:9px;background:var(--ai);color:#fff;display:grid;place-items:center;flex:none}
+  .toast .tt{font-weight:800;font-size:13px} .toast .ts{font-size:12px;color:var(--muted);margin-top:2px}
+  .toast .cta{font-size:11.5px;font-weight:800;color:var(--ai);margin-top:7px;display:inline-block}
+
+  .foot{max-width:1240px;margin:12px auto 0;padding:0 18px;color:var(--faint);font-size:11.5px;text-align:center}
+
+  @media (max-width:980px){
+    .app{grid-template-columns:1fr;height:auto}
+    .col.left,.col.right{display:none}
+    .thread{max-height:none}
+    .toast{position:static;max-width:none;margin:14px 18px 0}
+  }
+</style>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand"><span class="mark">WD</span>
+      <span>Workwear Direct<small>Conversations · GoHighLevel</small></span></div>
+    <nav><a>Dashboard</a><a class="on">Conversations</a><a>Contacts</a><a>Automation</a></nav>
+    <span class="spring"></span>
+    <div class="search" style="width:170px">🔍 Search</div>
+    <div class="who"><span class="ava" style="background:var(--human)">KJ</span>Kevin</div>
+  </div>
+
+  <div class="app">
+    <!-- conversation list -->
+    <div class="col left">
+      <div class="lhead">
+        <h2>Inbox <span style="color:var(--muted);font-weight:600;font-size:12px">· Prince Charming</span></h2>
+        <div class="search">🔍 Search conversations</div>
+      </div>
+      <div class="list">
+        <div class="conv sel">
+          <span class="ava" style="background:#7a5cbf">DW</span>
+          <div><div class="nm">Danny Whitlock</div><div class="snip">Kevin here 👍 I'll get that quote…</div>
+            <span class="aitag">✦ Sarah · handed to you</span></div>
+          <div><div class="t">09:23</div></div>
+        </div>
+        <div class="conv">
+          <span class="ava" style="background:#2f7d8c">PS</span>
+          <div><div class="nm">Priya Shah</div><div class="snip">Perfect, I'll use SARAH20 — thanks!</div>
+            <span class="aitag">✦ Sarah replying</span></div>
+          <div><div class="t">09:11</div><div class="dot"></div></div>
+        </div>
+        <div class="conv">
+          <span class="ava" style="background:#b06a3a">TF</span>
+          <div><div class="nm">Tom Fielding</div><div class="snip">what sizes do the hoodies come in?</div>
+            <span class="aitag">✦ Sarah replying</span></div>
+          <div><div class="t">08:57</div><div class="dot"></div></div>
+        </div>
+        <div class="conv">
+          <span class="ava" style="background:#4a6b45">MB</span>
+          <div><div class="nm">Marie Bell</div><div class="snip">No thanks, not right now</div>
+            <span class="aitag" style="color:var(--muted);background:var(--panel-2)">nurture</span></div>
+          <div><div class="t">Yest</div></div>
+        </div>
+        <div class="conv">
+          <span class="ava" style="background:#8a5a5a">GR</span>
+          <div><div class="nm">Gary Reid</div><div class="snip">STOP</div>
+            <span class="aitag" style="color:var(--muted);background:var(--panel-2)">opted out</span></div>
+          <div><div class="t">Yest</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- thread -->
+    <div class="col">
+      <div class="thead">
+        <span class="ava" style="background:#7a5cbf;width:40px;height:40px;font-size:14px">DW</span>
+        <div style="flex:1;min-width:0">
+          <div class="nm">Danny Whitlock</div>
+          <div class="sub">Whitlock Groundworks · +44 7700 900312</div>
+          <div class="chanrow"><span class="chip tag">past-customer</span><span class="chip tag">prince-charming</span><span class="chip tag" style="color:var(--amber);background:var(--amber-soft)">pc-hot-lead</span></div>
+        </div>
+        <span class="pill"><span class="live"></span>Sarah · Auto-pilot</span>
+      </div>
+
+      <div class="thread">
+        <div class="day">Today · Mon 27 Jul</div>
+
+        <div class="row out">
+          <div class="lbl"><span class="spark">✦</span> Sarah · AI</div>
+          <div class="bub">Hi Danny, it's Sarah at Workwear Direct 👋 It's been a while — we'd love to welcome you back with <b>20% off your next order</b> (up to £1,000 off), <b>free UK delivery</b> and <b>no artwork or setup fees</b>. Use code <code class="disc">SARAH20</code>. Fancy sorting some fresh branded kit? Just reply and I'll help. (Reply STOP to opt out.)</div>
+          <div class="meta">09:02 · SMS · Sent</div>
+        </div>
+
+        <div class="row in">
+          <div class="lbl">Danny Whitlock</div>
+          <div class="bub">Alright Sarah, yeah we could do with some new hi-vis and hoodies for the lads. How quick can you do them?</div>
+          <div class="meta">09:14</div>
+        </div>
+
+        <div class="row out">
+          <div class="lbl"><span class="spark">✦</span> Sarah · AI</div>
+          <div class="bub">Good to hear from you, Danny! 🙌 Standard turnaround is <b>5–7 working days</b> once the artwork's approved, and stock items can ship <b>next day</b>. Embroidered or printed?</div>
+          <div class="meta">09:14 · answered from knowledge base</div>
+        </div>
+
+        <div class="row in">
+          <div class="lbl">Danny Whitlock</div>
+          <div class="bub">Embroidered with our logo. Do you do a minimum order?</div>
+          <div class="meta">09:16</div>
+        </div>
+
+        <div class="row out">
+          <div class="lbl"><span class="spark">✦</span> Sarah · AI</div>
+          <div class="bub">No minimums at all — order 1 or 100. Logo setup's free on orders over £150, and with <code class="disc">SARAH20</code> you'll get 20% off plus free UK delivery. Want me to line up a quick quote?</div>
+          <div class="meta">09:16</div>
+        </div>
+
+        <div class="row in">
+          <div class="lbl">Danny Whitlock</div>
+          <div class="bub">Go on then — 10 hi-vis bombers and 12 hoodies, logo left chest. What's that gonna cost?</div>
+          <div class="meta">09:19</div>
+        </div>
+
+        <div class="row out">
+          <div class="lbl"><span class="spark">✦</span> Sarah · AI</div>
+          <div class="bub">Perfect — 10 hi-vis bombers + 12 hoodies, left-chest embroidery. For an exact price I'll get <b>Kevin</b> from the team to put a proper quote together and message you personally — he'll have it over shortly 😊</div>
+          <div class="meta">09:19</div>
+        </div>
+
+        <!-- HANDOVER EVENT -->
+        <div class="sys">
+          <div class="handover">
+            <span class="ic">🔔</span>
+            <span><b>Handover to a human</b> — reason: <b>Quote requested</b> · assigned to <b>Kevin Jarvis</b> · Sarah paused on this conversation</span>
+          </div>
+          <div class="sysline"><span class="g">🏷 Tag added</span> pc-hot-lead &nbsp;·&nbsp; 📱 push sent to Kevin's mobile</div>
+        </div>
+
+        <div class="row out human">
+          <div class="lbl" style="color:var(--human)">Kevin Jarvis · You</div>
+          <div class="bub">Hi Danny, Kevin here 👍 Good to hear from you again. I'll get that quote over within the hour — with the 20% and free delivery it'll be a sharp price. Same navy as last time for the hoodies?</div>
+          <div class="meta">09:23 · SMS · Sent by you</div>
+        </div>
+      </div>
+
+      <div class="composer">
+        <div class="box">Reply to Danny…</div>
+        <span class="chip" style="border-color:var(--ai);color:var(--ai)">✦ Sarah paused</span>
+        <span class="send">➤</span>
+      </div>
+    </div>
+
+    <!-- context panel -->
+    <div class="col right">
+      <div class="rp">
+        <div class="card">
+          <div class="cprofile">
+            <span class="ava" style="background:#7a5cbf;width:44px;height:44px;font-size:15px">DW</span>
+            <div><div class="nm">Danny Whitlock</div><div class="co">Whitlock Groundworks</div></div>
+          </div>
+          <div style="margin-top:12px">
+            <div class="kv"><span>Mobile</span><b>+44 7700 900312</b></div>
+            <div class="kv"><span>Last order</span><b>Apr 2024 · £412</b></div>
+            <div class="kv"><span>Offer code</span><b>SARAH20</b></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="aihdr"><h3 style="margin:0">AI Assistant · Sarah</h3>
+            <span class="switch"><b>Off</b><b class="on">Auto</b></span></div>
+          <div class="kv" style="margin-top:8px"><span>Model</span><b>Sonnet 5</b></div>
+          <div class="kv"><span>Knowledge base</span><b>Workwear Direct</b></div>
+          <div class="kv"><span>Status</span><b style="color:var(--ai)">Paused — you're in</b></div>
+        </div>
+
+        <div class="card">
+          <h3>Handover rules</h3>
+          <ul class="rules">
+            <li><span class="ok">✓</span><span>Quote requested <em>→ assign Kevin + notify</em></span></li>
+            <li><span class="ok">✓</span><span>Can't answer a question <em>→ notify Kevin</em></span></li>
+            <li><span class="ok">✓</span><span>Asks for a person <em>→ assign Kevin</em></span></li>
+            <li><span class="ok">✓</span><span>Inbound call <em>→ forward your mobile</em></span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Activity log</h3>
+          <ul class="log">
+            <li><b>Sarah</b> sent welcome-back offer · <time>09:02</time></li>
+            <li><b>Sarah</b> answered turnaround &amp; minimums <em>(knowledge base)</em> · <time>09:16</time></li>
+            <li><b>Handover</b> → Kevin · reason: quote · <time>09:19</time></li>
+            <li><b>Tagged</b> pc-hot-lead · <time>09:19</time></li>
+            <li><b>Kevin</b> replied · <time>09:23</time></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast">
+    <span class="ic">🔔</span>
+    <div><div class="tt">New handover assigned to you</div>
+      <div class="ts">Danny Whitlock · reason: <b>Quote requested</b>. Sarah has paused and captured the details.</div>
+      <span class="cta">Open in GHL →</span></div>
+  </div>
+
+  <div class="foot">Illustrative example of a Sarah AI conversation &amp; handover inside GoHighLevel · Workwear Direct</div>
+</div>
